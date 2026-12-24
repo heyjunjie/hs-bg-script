@@ -26,4 +26,32 @@ assert.equal(risk.riskBand, 'critical');
 assert.equal(survivalRisk({ ...player, round: 7, previousCombat }).riskBand, 'moderate');
 assert.equal(survivalRisk({}).riskBand, 'unknown');
 
-console.log('离线示例通过。已区分法术目标与同名副本，并核对手牌容量、升本预算和上一轮伤害。');
+const { planRecruit } = require('../offline-recruit.cjs');
+const recruit = require('./recruit.json');
+const original = JSON.stringify(recruit);
+const plan = planRecruit(recruit);
+assert.deepEqual(plan.steps.map(step => [step.kind, step.entityId]), [
+  ['buy', 12], ['play', 12], ['buy', 13], ['play', 13],
+]);
+assert.equal(plan.remainingGold, 0);
+assert.equal(plan.boardPower, 12);
+assert.equal(JSON.stringify(recruit), original);
+assert.equal(planRecruit({ ...recruit, actions: [recruit.actions[0]] }).first.entityId, 11);
+assert.equal(planRecruit({ ...recruit, actions: [] }).first, null);
+assert.equal(planRecruit({ ...recruit, remainingMs: 2000 }).first, null);
+
+const fullBoard = Array.from({ length: 7 }, (_, i) => ({ entityId: 20 + i, attack: 2, health: 1 }));
+const replacement = planRecruit({ ...recruit, board: fullBoard, gold: 2,
+  actions: [{ kind: 'sell', entityId: 20 }] });
+assert.deepEqual(replacement.steps.map(step => step.kind), ['sell', 'buy', 'play']);
+assert.equal(replacement.first.entityId, 20);
+assert.equal(replacement.boardPower, 24);
+const level = { gold: 4, tier: 1, round: 2, health: 30, upgradeCost: 4 };
+assert.equal(planRecruit(level).first.kind, 'techUp');
+assert.equal(planRecruit({ ...level, health: 6 }).first, null);
+assert.equal(planRecruit({ ...level, health: 30, gold: 3 }).first, null);
+const spell = { entityId: 101, cardType: 'BATTLEGROUND_SPELL' };
+assert.equal(planRecruit({ ...level, upgradeCost: null, hand: [spell] }).first, null);
+assert.throws(() => planRecruit({ ...level, hand: [spell, spell] }), /实体编号重复/);
+
+console.log('离线示例通过。已核对候选身份、手牌容量、生命风险和多步招募搜索。');

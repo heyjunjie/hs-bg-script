@@ -10,9 +10,6 @@
  *   3. Drives standard & route-unlocked climbs (`T2@R2, T3@R4-5, T4@R6-7, T5@R8-9, T6@R10+`).
  */
 
-const { marginalSynergyDelta } = require('./synergy-graph');
-const { observedBodyValue } = require('../brain/board-value');
-const { combatPresence } = require('../brain/deployment-opportunity');
 const { boardPower, openingCombatFloor } = require('../brain/placement-value');
 
 function wantsCurrentShop(routeLifecycle, round) {
@@ -56,7 +53,7 @@ function hasBlockingHighTierShopLock(stateV5, legalActions, routeLifecycle, left
     }
     // 1b. 非教程的高协同涌现引擎同样值得保留金币
     if (stateV5.synergyGraph && offer.tier >= minCoreTierToBlock
-      && marginalSynergyDelta(offer, stateV5, stateV5.synergyGraph) >= 2.2) {
+      && require('./synergy-graph').marginalSynergyDelta(offer, stateV5, stateV5.synergyGraph) >= 2.2) {
       return {
         defer: true,
         cardId: offer.cardId,
@@ -76,6 +73,13 @@ function hasBlockingHighTierShopLock(stateV5, legalActions, routeLifecycle, left
 }
 
 function evaluateCurveUpgrade(stateV5, legalActions, routeLifecycle, combatFloor = openingCombatFloor(stateV5)) {
+  const { observedBodyValue } = require('../brain/board-value');
+  const { combatPresence } = require('../brain/deployment-opportunity');
+  return evaluateCurveWithMeasurements(stateV5, legalActions, routeLifecycle, combatFloor, { observedBodyValue, combatPresence });
+}
+
+// The same upgrade policy also accepts a board measurement limited to plain minions.
+function evaluateCurveWithMeasurements(stateV5, legalActions, routeLifecycle, combatFloor, { observedBodyValue, combatPresence }) {
   const targetTier = curveScheduleTier(stateV5.round, stateV5.maxTier, routeLifecycle, stateV5.tier);
   const gap = Math.max(0, targetTier - stateV5.tier);
   const techAction = legalActions.techUp;
@@ -313,4 +317,5 @@ function evaluateCurveUpgrade(stateV5, legalActions, routeLifecycle, combatFloor
 module.exports = {
   curveScheduleTier,
   evaluateCurveUpgrade,
+  evaluateCurveWithMeasurements,
 };

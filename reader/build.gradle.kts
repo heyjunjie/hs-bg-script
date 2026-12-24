@@ -11,6 +11,7 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 dependencies {
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.18.0")
     implementation(project(":shared:hs-game-core"))
     implementation(project(":shared:hs-builtin-strategy-core"))
 }

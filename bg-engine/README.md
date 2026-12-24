@@ -1,16 +1,27 @@
 # 酒馆战棋策略引擎
 
-这里提供 Core v5 的候选生成、招募搜索、战斗模拟适配、局面投影和进程通信源码。公开目录没有附带玩家记录、第三方引擎实现、卡牌全文或统计快照。
+## 运行公开的招募规划器
 
-## 运行离线示例
+在本目录中使用 Node.js。规划器只读标准输入，做完一次搜索就退出。无需联网、安装 npm 依赖或启动游戏。
 
-在当前目录用 Node.js 运行以下命令。示例仅用内置模块，无需安装 npm 依赖、打开游戏或连接网络。
-
-```sh
+```powershell
+Get-Content -Raw -Encoding UTF8 examples/recruit.json | node offline-recruit.cjs --stdin
 node examples/offline.cjs
 ```
 
-示例用合成数据区分同一张法术的不同目标及同名副本，并检查满手、升本预算、生命与护甲、过期战斗记录。它只覆盖这些独立函数，未执行完整回合搜索或战斗模拟。
+[示例局面](examples/recruit.json)里有 6 金币。买一张 5/4 要 5 金币，两张 3/3 各要 3 金币。规划器比较购买和上场顺序，选出依次购买并打出 12、13 号随从的四步方案。最终场上攻击和生命合计 12。把第一步限制为 11 号，返回的方案就只有买入并打出这张 5/4。
+
+也可在 CommonJS 里调用 `require('./offline-recruit.cjs').planRecruit(snapshot)`。返回的 `first` 是首步，`steps` 是候选路线，`remainingGold` 是剩余金币。没有适合的第一步时 `first` 为 `null`。后续步骤是预测，局面变化后需要重新计算。
+
+| 输入 | 说明 |
+|---|---|
+| `round`、`tier`、`health`、`gold` | 招募回合、酒馆等级、当前生命和金币。可另给 `armor`、`upgradeCost`、`remainingMs`。未知升级费用时不推演升本。 |
+| `board`、`hand`、`shop` | 分区列出随从，提供唯一的 `entityId`、`attack` 和 `health`。可填 `cardId`、`tier`、`cost`、`playCost`、`sellValue`、`keywords`。法术等非随从需要给出 `cardType`，仅占用容量。 |
+| `actions` | 已知的第一步选项，每项给出 `kind` 和 `entityId`。支持 `buy`、`play`、`sell`、`techUp`。传空数组就不建议动作。省略时按可见资源和容量推演，适用于独立练习。 |
+
+规划器复用 Core v5 升本曲线、原始束搜索分支筛选、场面战力、生命风险和动作预算模型。它最多保留 48 个分支，默认搜索 6 步，给出剩余毫秒数时最多 8 步。计算只使用已知随从属性与常见关键词，不推演卡牌特殊效果、三连、目标法术、刷新后的未知商店或真实战斗胜率。每条完成的买入路线必须实际部署对应的随从，卖出路线必须补回空位。搜索分数仅用于比较候选方案。
+
+[独立示例](examples/offline.cjs)验证第一步限制、满场替换、预算不足、低血量升本与目标身份等行为。`brain-bridge-daemon.cjs` 是另一条完整的 Core v5 与 Firestone 决策路径，仍需要下列额外资源。
 
 ## 完整引擎所需的额外文件
 

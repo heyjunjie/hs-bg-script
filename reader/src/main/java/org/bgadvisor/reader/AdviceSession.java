@@ -4,6 +4,7 @@ import club.xiaojiawei.hs.api.*;
 import club.xiaojiawei.hs.builtin.strategy.battlegrounds.BasicBattlegroundsStrategySession;
 import club.xiaojiawei.hs.core.DiskPlayerBindingTracker;
 import club.xiaojiawei.hs.core.GameLogSession;
+import club.xiaojiawei.hs.core.LocalPlayerResolver;
 import club.xiaojiawei.hs.log.LogRecord;
 import club.xiaojiawei.hs.sdk.*;
 import club.xiaojiawei.hs.sdk.cards.RuleSet;
@@ -28,6 +29,15 @@ public final class AdviceSession {
     private long sequence;
     private long stableSequence = -1;
     private String rendered;
+    private LocalPlayerResolver.Resolution memoryPlayer;
+
+    synchronized String fromMemory(GameLogSession.Frame next, LocalPlayerResolver.Resolution owner) {
+        frame = next;
+        memoryPlayer = owner;
+        sequence++;
+        rendered = null;
+        return summary();
+    }
 
     /** 按顺序传入完整日志行。切换输入文件时应新建会话。 */
     public synchronized void accept(String line) {
@@ -65,7 +75,7 @@ public final class AdviceSession {
         if (state.getSyncStatus() == SyncStatusEnum.DESYNCHRONIZED) return "对局记录缺失，请从本局开头重新读取。";
         if (state.getGameType().isBlank()) return "等待战棋对局开始。";
         if (!"GT_BATTLEGROUNDS".equals(state.getGameType())) return "当前记录不属于酒馆战棋。";
-        var binding = identity.resolve(state, true);
+        var binding = memoryPlayer != null ? memoryPlayer : identity.resolve(state, true);
         Integer player = binding.getPlayerId();
         if (player == null) return binding.getReason() + "。";
         var view = state.battlegrounds(player);

@@ -26,6 +26,7 @@ public final class Advisor {
     private final ScheduledExecutorService io = Executors.newSingleThreadScheduledExecutor(daemon("reader"));
     private ScheduledFuture<?> following;
     private LiveFeed live;
+    private MemoryFeed memory;
 
     private static ThreadFactory daemon(String name) {
         return job -> { Thread t = new Thread(job, name); t.setDaemon(true); return t; };
@@ -150,6 +151,8 @@ public final class Advisor {
         io.execute(() -> {
             if (live != null) try { live.close(); } catch (IOException ignored) {}
             live = null;
+            if (memory != null) try { memory.close(); } catch (IOException ignored) {}
+            memory = null;
         });
         return id;
     }
@@ -206,28 +209,32 @@ public final class Advisor {
 
     private void followInput() {
         long id = reset();
-        render("标准输入", "等待从本局开头开始的 UTF-8 Power 记录…");
-        var game = new AdviceSession();
-        var last = new AtomicLong();
-        following = io.scheduleWithFixedDelay(() -> {
-            long at = last.get();
-            if (at != 0 && System.nanoTime() - at > 300_000_000L && last.compareAndSet(at,0)) {
-                synchronized (game) {
-                    if (last.get() != 0) return;
-                    game.publishStableOptions();
-                    post(id,"标准输入",game.summary());
+        render("内存通道", "等待标准输入提供的 UTF-8 Power 记录…");
+        var pipe = new MemoryFeed.Pipe();
+        daemon("power-stdin").newThread(() -> pipe.receive(System.in)).start();
+        following = io.scheduleWithFixedDelay(new Runnable() {
+            String last;
+            boolean draining;
+            public void run() {
+                if (generation.get() != id) { pipe.close(); return; }
+                try {
+                    if (memory == null) memory = new MemoryFeed(pipe);
+                    String result = memory.poll();
+                    boolean done = pipe.drained();
+                    if (!Objects.equals(result,last) || draining != done) {
+                        post(id,done ? "内存通道  ·  输入结束" : "内存通道  ·  标准输入",result);
+                        last = result;
+                        draining = done;
+                    }
+                } catch (IOException | RuntimeException e) {
+                    pipe.close();
+                    SwingUtilities.invokeLater(() -> {
+                        if (generation.get() != id) return;
+                        reset();
+                        render("内存通道已停止", "输入中断或格式错误，请从本局开头重新提供记录。");
+                    });
                 }
             }
-        },350,350,TimeUnit.MILLISECONDS);
-        daemon("power-stdin").newThread(() -> {
-            try (var in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) {
-                String line;
-                while (generation.get() == id && (line = in.readLine()) != null) {
-                    synchronized (game) { game.accept(line); last.set(System.nanoTime()); }
-                }
-            } catch (IOException | RuntimeException e) {
-                post(id,"标准输入中断","请从本局开头重新提供记录。");
-            }
-        }).start();
+        },0,75,TimeUnit.MILLISECONDS);
     }
 }

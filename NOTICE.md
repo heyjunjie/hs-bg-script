@@ -6,7 +6,11 @@
 
 本项目基于肖嘉威（xjw580）的 [Hearthstone-Script](https://github.com/xjw580/Hearthstone-Script) 开发，保留上游作者与许可证。以 `39d8368e` 为旧基线，选择性合入 [v5.0.0-beta.2 的源码](https://github.com/xjw580/Hearthstone-Script/commit/110c3dba8de92b81d6bf2cdb43f30ef3c545be21)。2026 年 12 月 24 日发布的独立源码包括战棋策略整合、牌局元数据与回溯、定向法术判定、视觉库拆分和只读桌面程序。发行源码见 [heyjunjie/hs-bg-script](https://github.com/heyjunjie/hs-bg-script)。
 
+训练预览版额外包含本项目的训练大厅入口、可见属性招募搜索和共享内存流适配。预览版模拟使用独立训练数据，无需商业模拟器或完整卡表。
+
 ## 便携包
+
+- 训练预览包包含 [Node.js v24.18.0](https://nodejs.org/dist/v24.18.0/) Windows x64 的 node.exe。原始许可及第三方声明位于 tools/LICENSE，对应 [Node.js 源码](https://github.com/nodejs/node/tree/v24.18.0) 由 Node.js 项目提供。
 
 - [Eclipse Temurin 21.0.13.1+2](https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2) 提供 Windows x64 JRE。保留发行包中的 `runtime/NOTICE` 和 `runtime/legal/`。对应的 [OpenJDK 源码压缩包](https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz) 由 Adoptium 提供。
 - [Kotlin 标准库](https://github.com/JetBrains/kotlin) 和 [JetBrains Annotations](https://github.com/JetBrains/java-annotations) 来自 JetBrains 及其贡献者。Apache 2.0 许可文本见 [THIRD-PARTY](THIRD-PARTY/Apache-2.0.txt)。
