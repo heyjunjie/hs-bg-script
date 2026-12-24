@@ -1,12 +1,16 @@
 # 酒馆战棋助手
 
-[**下载宿主策略插件 · Windows x64**](https://github.com/heyjunjie/hs-bg-script/releases/download/v0.3.0-host.1/BG-Advisor-Host-Plugin.zip) · [安装与策略说明](hs-bg-session) · [JVM 内存流接口](hs-bg-host)
+[**下载 Windows x64 桌面宿主**](https://github.com/heyjunjie/hs-bg-script/releases/download/v0.4.0-desktop.1/BG-Desktop-Windows-x64.zip) · [使用与构建](hs-bg-desktop) · [只下载策略插件](https://github.com/heyjunjie/hs-bg-script/releases/tag/v0.3.0-host.1)
 
-已有兼容宿主时，把压缩包里的 `plugin` 和 `BG-Advisor` 解压到宿主工作目录，重启后选择「酒馆战棋助手」。插件在选英雄、招募和抉择阶段返回动作，按宿主反馈更新下一步。选择 Core v5 后优先使用已有的完整引擎。缺少完整资源时，随包的公开招募搜索可以比较普通随从买入、部署和升本路线，特殊操作由本地策略处理。
+解压后双击 `BG-Desktop/酒馆战棋助手.exe`。桌面包已带宿主、战棋插件、Java 运行时和公开招募搜索，无需另外安装宿主。打开后点「运行自检」，可验证分段内存流、强固目标与回执。已有获准使用的完整策略引擎时，点「选择引擎目录」可使用自己的引擎。
 
-**插件需要宿主。** 宿主负责提供对局数据和执行动作。随包的内存流库消费调用方提供的字节，插件不直接读取游戏进程、不安装原生输入组件。能否后台执行且不占用鼠标取决于宿主。发布前验证了合成局面和记录型执行器，尚未验证在线完整对局。
+**数据输入与执行范围**　程序通过本机连接或标准输入接收调用方提供的 Power 字节，返回英雄、招募和抉择动作并处理回执。它没有游戏进程内的日志生产端和后台鼠标执行器，不开启磁盘日志，单独解压不能接管炉石或自动打完在线对局。完整第三方卡表和战斗模拟器未随包分发。
 
-## 独立下载
+![桌面宿主自检窗口](static/desktop-host.png)
+
+开发者可查看 [内存流库](hs-bg-host)、[插件源码](hs-bg-session) 与[桌面通道协议](hs-bg-desktop#数据接口)。独立训练和建议工具保留各自的下载入口。
+
+## 其他独立下载
 
 | Windows x64 下载 | 用途 | 启动文件 |
 | --- | --- | --- |
@@ -79,6 +83,7 @@ java -cp ".\reader\build\install\bg-advisor\lib\*" org.bgadvisor.reader.Training
 
 | 目录 | 内容 |
 | --- | --- |
+| [hs-bg-desktop](hs-bg-desktop) | 桌面窗口、内存流会话、动作回执、Windows 自包含打包 |
 | [hs-bg-session](hs-bg-session) | 宿主策略插件、完整引擎接入和公开招募搜索 |
 | [hs-bg-host](hs-bg-host) | 共享内存流、对局发布、派发许可和回执 |
 | [reader](reader) | 桌面建议、自动招募训练、内存流、文件跟读、便携包构建 |

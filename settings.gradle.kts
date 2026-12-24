@@ -75,4 +75,5 @@ include(
     ":reader",
     ":hs-bg-session",
     ":hs-bg-host",
+    ":hs-bg-desktop",
 )

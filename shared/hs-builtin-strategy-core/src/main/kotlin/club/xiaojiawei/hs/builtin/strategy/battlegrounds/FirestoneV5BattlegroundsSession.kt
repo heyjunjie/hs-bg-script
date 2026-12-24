@@ -44,7 +44,9 @@ class FirestoneV5BattlegroundsSession internal constructor(
     private val failedSpells = mutableMapOf<Int, String>()
     private var pendingSpell: SpellAttempt? = null
 
-    private data class SpellAttempt(val decisionId: String, val action: GameAction.PlayCard, val cardId: String)
+    private class SpellAttempt(val decisionId: String, val action: GameAction.PlayCard, val cardId: String) {
+        var sentActionId: String? = null
+    }
 
     private var lastSession: SessionStart? = null
     private var closed = false
@@ -311,14 +313,19 @@ class FirestoneV5BattlegroundsSession internal constructor(
         super.onActionFeedback(feedback)
         fallback.onActionFeedback(feedback)
         val attempt = pendingSpell
-        if (attempt != null && attempt.decisionId == feedback.decisionId && attempt.action == feedback.action &&
-            feedback.status != ActionFeedback.StatusEnum.SENT
+        val sameAttempt = attempt != null && attempt.decisionId == feedback.decisionId && attempt.action == feedback.action
+        if (attempt != null && sameAttempt && feedback.status == ActionFeedback.StatusEnum.SENT) {
+            attempt.sentActionId = feedback.actionId
+        }
+        if (attempt != null && sameAttempt && feedback.status != ActionFeedback.StatusEnum.SENT &&
+            (attempt.sentActionId == null || attempt.sentActionId == feedback.actionId)
         ) {
             pendingSpell = null
             when (feedback.status) {
                 ActionFeedback.StatusEnum.REJECTED, ActionFeedback.StatusEnum.TIMED_OUT, ActionFeedback.StatusEnum.UNKNOWN -> {
                     // 发送前的授权拒绝没有进入指向流程，仍按原选项版本处理。
-                    if (feedback.status != ActionFeedback.StatusEnum.REJECTED || feedback.submittedTargetCount != null ||
+                    if (attempt.sentActionId != null || feedback.status != ActionFeedback.StatusEnum.REJECTED ||
+                        feedback.submittedTargetCount != null ||
                         "指向" in feedback.detail || "目标" in feedback.detail
                     ) {
                         failedSpells[attempt.action.entityId] = attempt.cardId
