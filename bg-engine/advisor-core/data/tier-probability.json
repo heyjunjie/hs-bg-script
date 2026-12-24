@@ -1,0 +1,39 @@
+{
+ "schemaVersion": 1,
+ "note": "按卡池种类数加权的估算。精确概率取决于每张卡在池中的份数(copies)，需官方份数表。",
+ "tierPool": {
+  "1": 179,
+  "2": 220,
+  "3": 480,
+  "4": 381,
+  "5": 587,
+  "6": 270,
+  "7": 48
+ },
+ "cumulative": {
+  "1": {
+   "poolSize": 179,
+   "singleCardOdds": 0.00559
+  },
+  "2": {
+   "poolSize": 399,
+   "singleCardOdds": 0.00251
+  },
+  "3": {
+   "poolSize": 879,
+   "singleCardOdds": 0.00114
+  },
+  "4": {
+   "poolSize": 1260,
+   "singleCardOdds": 0.00079
+  },
+  "5": {
+   "poolSize": 1847,
+   "singleCardOdds": 0.00054
+  },
+  "6": {
+   "poolSize": 2117,
+   "singleCardOdds": 0.00047
+  }
+ }
+}

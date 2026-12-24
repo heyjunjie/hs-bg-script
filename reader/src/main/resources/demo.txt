@@ -1,0 +1,58 @@
+GameState.DebugPrintPower() - CREATE_GAME
+GameState.DebugPrintGame() - GameType=GT_BATTLEGROUNDS
+GameState.DebugPrintGame() - PlayerID=1, PlayerName=Sample
+GameState.DebugPrintGame() - PlayerID=9, PlayerName=Shop
+PowerTaskList.DebugPrintPower() - CREATE_GAME
+PowerTaskList.DebugPrintPower() - GameEntity EntityID=1
+PowerTaskList.DebugPrintPower() - tag=STEP value=BEGIN_MULLIGAN
+PowerTaskList.DebugPrintPower() - Player EntityID=2 PlayerID=1
+PowerTaskList.DebugPrintPower() - tag=CURRENT_PLAYER value=1
+PowerTaskList.DebugPrintPower() - tag=HERO_ENTITY value=4
+PowerTaskList.DebugPrintPower() - Player EntityID=3 PlayerID=9
+PowerTaskList.DebugPrintPower() - tag=BACON_DUMMY_PLAYER value=1
+PowerTaskList.DebugPrintPower() - tag=HERO_ENTITY value=5
+PowerTaskList.DebugPrintPower() - FULL_ENTITY - Creating ID=4 CardID=TB_BaconShop_HERO_08
+PowerTaskList.DebugPrintPower() - tag=CARDTYPE value=HERO
+PowerTaskList.DebugPrintPower() - tag=CONTROLLER value=1
+PowerTaskList.DebugPrintPower() - tag=ZONE value=PLAY
+PowerTaskList.DebugPrintPower() - tag=HEALTH value=30
+PowerTaskList.DebugPrintPower() - FULL_ENTITY - Creating ID=5 CardID=TB_BaconShop_HERO_01
+PowerTaskList.DebugPrintPower() - tag=CARDTYPE value=HERO
+PowerTaskList.DebugPrintPower() - tag=CONTROLLER value=9
+PowerTaskList.DebugPrintPower() - tag=ZONE value=PLAY
+PowerTaskList.DebugPrintPower() - TAG_CHANGE Entity=1 tag=TURN value=1
+GameState.DebugPrintEntityChoices() - id=1 Player=Sample TaskList= ChoiceType=MULLIGAN CountMin=1 CountMax=1
+GameState.DebugPrintEntityChoices() - Entities[0]=4
+GameState.DebugPrintEntitiesChosen() - id=1 Player=Sample EntitiesCount=1
+GameState.DebugPrintEntitiesChosen() - Entities[0]=4
+PowerTaskList.DebugPrintPower() - TAG_CHANGE Entity=1 tag=STEP value=MAIN_ACTION
+PowerTaskList.DebugPrintPower() - TAG_CHANGE Entity=2 tag=PLAYER_TECH_LEVEL value=1
+PowerTaskList.DebugPrintPower() - TAG_CHANGE Entity=2 tag=TURN value=1
+PowerTaskList.DebugPrintPower() - TAG_CHANGE Entity=2 tag=RESOURCES value=3
+PowerTaskList.DebugPrintPower() - TAG_CHANGE Entity=1 tag=BACON_IN_COMBAT_PHASE value=0
+PowerTaskList.DebugPrintPower() - FULL_ENTITY - Creating ID=1053 CardID=BGS_004
+PowerTaskList.DebugPrintPower() - tag=CARDTYPE value=MINION
+PowerTaskList.DebugPrintPower() - tag=CONTROLLER value=1
+PowerTaskList.DebugPrintPower() - tag=ZONE value=PLAY
+PowerTaskList.DebugPrintPower() - tag=ZONE_POSITION value=1
+PowerTaskList.DebugPrintPower() - tag=ATK value=2
+PowerTaskList.DebugPrintPower() - tag=HEALTH value=2
+PowerTaskList.DebugPrintPower() - FULL_ENTITY - Creating ID=853 CardID=BGS_004
+PowerTaskList.DebugPrintPower() - tag=CARDTYPE value=MINION
+PowerTaskList.DebugPrintPower() - tag=CONTROLLER value=9
+PowerTaskList.DebugPrintPower() - tag=ZONE value=PLAY
+PowerTaskList.DebugPrintPower() - tag=ZONE_POSITION value=1
+PowerTaskList.DebugPrintPower() - tag=ATK value=2
+PowerTaskList.DebugPrintPower() - tag=HEALTH value=2
+PowerTaskList.DebugPrintPower() - FULL_ENTITY - Creating ID=1056 CardID=BG28_503
+PowerTaskList.DebugPrintPower() - tag=CARDTYPE value=BATTLEGROUND_SPELL
+PowerTaskList.DebugPrintPower() - tag=CONTROLLER value=1
+PowerTaskList.DebugPrintPower() - tag=ZONE value=HAND
+PowerTaskList.DebugPrintPower() - tag=ZONE_POSITION value=1
+PowerTaskList.DebugPrintPower() - tag=COST value=0
+PowerTaskList.DebugPrintPower() - TAG_CHANGE Entity=1 tag=TURN value=3
+GameState.DebugPrintOptions() - id=7
+GameState.DebugPrintOptions() - option 0 type=POWER mainEntity=1056 error=NONE errorParam=
+GameState.DebugPrintOptions() - target 0 entity=1053 error=NONE errorParam=
+GameState.DebugPrintOptions() - target 1 entity=853 error=NONE errorParam=
+PowerTaskList.DebugPrintPower() - TAG_CHANGE Entity=1 tag=TURN value=3

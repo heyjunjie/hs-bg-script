@@ -1,0 +1,17 @@
+{
+  "name": "hs-bg-engine",
+  "version": "1.0.0",
+  "description": "BG Advisor / Core v5 strategy source and snapshot projection",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "commonjs",
+  "main": "brain-bridge-daemon.cjs",
+  "dependencies": {
+    "@firestone-hs/reference-data": "3.0.218",
+    "@firestone-hs/simulate-bgs-battle": "1.1.773",
+    "@firestone-hs/simulate-bgs-battle-season15": "npm:@firestone-hs/simulate-bgs-battle@2.1.5"
+  },
+  "scripts": {
+    "smoke": "node examples/offline.cjs"
+  }
+}

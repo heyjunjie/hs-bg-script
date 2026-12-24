@@ -1,0 +1,6 @@
+{
+ "schemaVersion": "combat-calibration/v1",
+ "source": "game_quality dashboard",
+ "bands": [],
+ "note": "Only bands with enough samples and a >=3 point gap are applied."
+}

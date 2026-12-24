@@ -1,0 +1,1019 @@
+{
+ "schemaVersion": "route-rhythm/v1",
+ "reviewedAt": "2026-10-18",
+ "note": "按流派类型给的升本级节奏，用于没有证据时的参考，不参与执行判定。",
+ "rhythms": {
+  "guide-quilboar-choose-one": {
+   "routeId": "guide-quilboar-choose-one",
+   "name": "抉择猪",
+   "group": "野猪流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "宝石来源优先于身材，抉择牌未到不锁路线",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-quilboar-spells": {
+   "routeId": "guide-quilboar-spells",
+   "name": "法术猪",
+   "group": "野猪流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "宝石来源优先于身材，抉择牌未到不锁路线",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-quilboar-barrage": {
+   "routeId": "guide-quilboar-barrage",
+   "name": "弹幕猪",
+   "group": "野猪流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "宝石来源优先于身材，抉择牌未到不锁路线",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-quilboar-hand-gems": {
+   "routeId": "guide-quilboar-hand-gems",
+   "name": "手牌猪",
+   "group": "野猪流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 3 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "宝石来源优先于身材，抉择牌未到不锁路线",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-mech-purchase": {
+   "routeId": "guide-mech-purchase",
+   "name": "电表扩音",
+   "group": "机械流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "磁力/扩大音要贴着已有机械下，不空场等待",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-mech-end-turn": {
+   "routeId": "guide-mech-end-turn",
+   "name": "扩音挂机",
+   "group": "机械流",
+   "keyTier": 4,
+   "pace": "slow",
+   "paceNote": "边打工边攒，成型晚但上限高",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "磁力/扩大音要贴着已有机械下，不空场等待",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-mech-spark": {
+   "routeId": "guide-mech-spark",
+   "name": "火花机",
+   "group": "机械流",
+   "keyTier": 3,
+   "pace": "rush",
+   "paceNote": "3 本即开始找核心，用节奏换血量",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 2,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 3,
+     "note": "成型窗口：补齐 3 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "磁力/扩大音要贴着已有机械下，不空场等待",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-mech-spells": {
+   "routeId": "guide-mech-spells",
+   "name": "法术机",
+   "group": "机械流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "磁力/扩大音要贴着已有机械下，不空场等待",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-murloc-hand": {
+   "routeId": "guide-murloc-hand",
+   "name": "手牌鱼",
+   "group": "鱼人流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "手牌鱼看手牌厚度，关键词看战吼触发次数",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-murloc-keywords": {
+   "routeId": "guide-murloc-keywords",
+   "name": "关键词",
+   "group": "鱼人流",
+   "keyTier": 5,
+   "pace": "late",
+   "paceNote": "先保血升 5 本，5 本才是成型点",
+   "steps": [
+    {
+     "tier": 3,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 4,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 5,
+     "note": "成型窗口：补齐 2 组核心"
+    }
+   ],
+   "groupHint": "手牌鱼看手牌厚度，关键词看战吼触发次数",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-undead-sacrifice": {
+   "routeId": "guide-undead-sacrifice",
+   "name": "宰割流",
+   "group": "亡灵流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "宰割/电表都要频率，先站满再谈身材",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-undead-spells": {
+   "routeId": "guide-undead-spells",
+   "name": "电表流",
+   "group": "亡灵流",
+   "keyTier": 4,
+   "pace": "rush",
+   "paceNote": "3 本即开始找核心，用节奏换血量",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "宰割/电表都要频率，先站满再谈身材",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-demon-spell-consume": {
+   "routeId": "guide-demon-spell-consume",
+   "name": "恶魔法术吞噬",
+   "group": "恶魔流",
+   "keyTier": 5,
+   "pace": "late",
+   "paceNote": "先保血升 5 本，5 本才是成型点",
+   "steps": [
+    {
+     "tier": 3,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 4,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 5,
+     "note": "成型窗口：补齐 2 组核心"
+    }
+   ],
+   "groupHint": "吞噬链要吃掉自己养的怪，别把酒馆怪当口粮",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-demon-damage": {
+   "routeId": "guide-demon-damage",
+   "name": "恶魔受伤",
+   "group": "恶魔流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 3 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "吞噬链要吃掉自己养的怪，别把酒馆怪当口粮",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-demon-damage-consume": {
+   "routeId": "guide-demon-damage-consume",
+   "name": "受伤吞噬",
+   "group": "恶魔流",
+   "keyTier": 3,
+   "pace": "rush",
+   "paceNote": "3 本即开始找核心，用节奏换血量",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 2,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 3,
+     "note": "成型窗口：补齐 3 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "吞噬链要吃掉自己养的怪，别把酒馆怪当口粮",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-kalecgos-dragon": {
+   "routeId": "guide-kalecgos-dragon",
+   "name": "卡雷龙",
+   "group": "巨龙流",
+   "keyTier": 5,
+   "pace": "late",
+   "paceNote": "先保血升 5 本，5 本才是成型点",
+   "steps": [
+    {
+     "tier": 3,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 4,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 5,
+     "note": "成型窗口：补齐 1 组核心"
+    }
+   ],
+   "groupHint": "龙族靠战吼与连击，5 本前不强行凑",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-dragon-shield-retain": {
+   "routeId": "guide-dragon-shield-retain",
+   "name": "圣盾龙",
+   "group": "巨龙流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 3 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "龙族靠战吼与连击，5 本前不强行凑",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-dragon-rally": {
+   "routeId": "guide-dragon-rally",
+   "name": "进击龙",
+   "group": "巨龙流",
+   "keyTier": 5,
+   "pace": "late",
+   "paceNote": "先保血升 5 本，5 本才是成型点",
+   "steps": [
+    {
+     "tier": 3,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 4,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 5,
+     "note": "成型窗口：补齐 3 组核心"
+    }
+   ],
+   "groupHint": "龙族靠战吼与连击，5 本前不强行凑",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-pirate-chest": {
+   "routeId": "guide-pirate-chest",
+   "name": "海盗宝箱",
+   "group": "海盗流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "海盗靠花金币兑现，留钱比留牌重要",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-beast-lobster": {
+   "routeId": "guide-beast-lobster",
+   "name": "龙虾流",
+   "group": "野兽流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 3 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "野兽看召唤频率，甲虫早、巨兽晚",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-beast-goldrinn": {
+   "routeId": "guide-beast-goldrinn",
+   "name": "白狼流",
+   "group": "野兽流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 3 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "野兽看召唤频率，甲虫早、巨兽晚",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-beast-beetles": {
+   "routeId": "guide-beast-beetles",
+   "name": "甲虫流",
+   "group": "野兽流",
+   "keyTier": 3,
+   "pace": "rush",
+   "paceNote": "3 本即开始找核心，用节奏换血量",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 2,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 3,
+     "note": "成型窗口：补齐 3 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "野兽看召唤频率，甲虫早、巨兽晚",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-beast-deep": {
+   "routeId": "guide-beast-deep",
+   "name": "巨兽流",
+   "group": "野兽流",
+   "keyTier": 5,
+   "pace": "late",
+   "paceNote": "先保血升 5 本，5 本才是成型点",
+   "steps": [
+    {
+     "tier": 3,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 4,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 5,
+     "note": "成型窗口：补齐 3 组核心"
+    }
+   ],
+   "groupHint": "野兽看召唤频率，甲虫早、巨兽晚",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-elemental-azerite": {
+   "routeId": "guide-elemental-azerite",
+   "name": "元素法诺",
+   "group": "元素流",
+   "keyTier": 5,
+   "pace": "late",
+   "paceNote": "先保血升 5 本，5 本才是成型点",
+   "steps": [
+    {
+     "tier": 3,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 4,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 5,
+     "note": "成型窗口：补齐 2 组核心"
+    }
+   ],
+   "groupHint": "元素看出牌次数，一回合多次出牌才吃收益",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-elemental-storm": {
+   "routeId": "guide-elemental-storm",
+   "name": "雷暴流",
+   "group": "元素流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 3 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "元素看出牌次数，一回合多次出牌才吃收益",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-elemental-ultraviolet": {
+   "routeId": "guide-elemental-ultraviolet",
+   "name": "小紫流",
+   "group": "元素流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "元素看出牌次数，一回合多次出牌才吃收益",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-menagerie-tea": {
+   "routeId": "guide-menagerie-tea",
+   "name": "法茶流",
+   "group": "混合流",
+   "keyTier": 4,
+   "pace": "slow",
+   "paceNote": "边打工边攒，成型晚但上限高",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "跨族混搭，靠通用增益而不是本族核心",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-aberration-hand": {
+   "routeId": "guide-aberration-hand",
+   "name": "畸变怪电表流",
+   "group": "畸变流",
+   "keyTier": 3,
+   "pace": "rush",
+   "paceNote": "3 本即开始找核心，用节奏换血量",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 2,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 3,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "畸变怪按畸变类型定路线，未知前不 commit",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-aberration-deathrattle": {
+   "routeId": "guide-aberration-deathrattle",
+   "name": "畸变怪电表亡语",
+   "group": "畸变流",
+   "keyTier": 3,
+   "pace": "rush",
+   "paceNote": "3 本即开始找核心，用节奏换血量",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 2,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 3,
+     "note": "成型窗口：补齐 3 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "畸变怪按畸变类型定路线，未知前不 commit",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-aberration-tea": {
+   "routeId": "guide-aberration-tea",
+   "name": "畸变怪喝茶",
+   "group": "畸变流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "畸变怪按畸变类型定路线，未知前不 commit",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-aberration-discard": {
+   "routeId": "guide-aberration-discard",
+   "name": "畸变怪弃牌流",
+   "group": "畸变流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 3 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "畸变怪按畸变类型定路线，未知前不 commit",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-aberration-venom": {
+   "routeId": "guide-aberration-venom",
+   "name": "畸变怪下毒",
+   "group": "畸变流",
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "畸变怪按畸变类型定路线，未知前不 commit",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "guide-aberration-end-discard": {
+   "routeId": "guide-aberration-end-discard",
+   "name": "畸变怪弃牌挂机",
+   "group": "畸变流",
+   "keyTier": 4,
+   "pace": "slow",
+   "paceNote": "边打工边攒，成型晚但上限高",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 3 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "畸变怪按畸变类型定路线，未知前不 commit",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "shopbuff-demon": {
+   "routeId": "shopbuff-demon",
+   "name": "酒馆强化恶魔",
+   "group": null,
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "pirate-dragon-spell-scaling": {
+   "routeId": "pirate-dragon-spell-scaling",
+   "name": "海盗／龙法术群体强化",
+   "group": null,
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 1 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "elemental-arcane-absorption": {
+   "routeId": "elemental-arcane-absorption",
+   "name": "元素酒馆增益与奥术吸收",
+   "group": null,
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  },
+  "dragon-combat-retention": {
+   "routeId": "dragon-combat-retention",
+   "name": "执念诗心龙战斗成长",
+   "group": null,
+   "keyTier": 4,
+   "pace": "steady",
+   "paceNote": "4 本为核心窗口，3 本前只买过渡",
+   "steps": [
+    {
+     "tier": 2,
+     "note": "只拿过渡，不为成型提前买核心"
+    },
+    {
+     "tier": 3,
+     "note": "开始收核心卡，缺的记下来"
+    },
+    {
+     "tier": 4,
+     "note": "成型窗口：补齐 2 组核心"
+    },
+    {
+     "tier": 5,
+     "note": "按场上剩余对手补身材/反制，不再转型"
+    }
+   ],
+   "groupHint": "",
+   "boundary": "节奏模板为通用经验，非本局胜率；实际以当前商店与血量调整"
+  }
+ }
+}

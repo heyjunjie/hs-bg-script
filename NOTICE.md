@@ -1,0 +1,15 @@
+# 来源与许可
+
+酒馆战棋助手的项目源码按 [GNU GPL v3](LICENSE) 提供。第三方组件、名称和数据保留各自的权利声明。
+
+## 项目来源
+
+本项目基于肖嘉威（xjw580）的 [Hearthstone-Script](https://github.com/xjw580/Hearthstone-Script) 开发，保留上游作者与许可证。以 `39d8368e` 为旧基线，选择性合入 [v5.0.0-beta.2 的源码](https://github.com/xjw580/Hearthstone-Script/commit/110c3dba8de92b81d6bf2cdb43f30ef3c545be21)。2026 年 12 月 24 日发布的独立源码包括战棋策略整合、牌局元数据与回溯、定向法术判定、视觉库拆分和只读桌面程序。发行源码见 [heyjunjie/hs-bg-script](https://github.com/heyjunjie/hs-bg-script)。
+
+## 便携包
+
+- [Eclipse Temurin 21.0.13.1+2](https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2) 提供 Windows x64 JRE。保留发行包中的 `runtime/NOTICE` 和 `runtime/legal/`。对应的 [OpenJDK 源码压缩包](https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz) 由 Adoptium 提供。
+- [Kotlin 标准库](https://github.com/JetBrains/kotlin) 和 [JetBrains Annotations](https://github.com/JetBrains/java-annotations) 来自 JetBrains 及其贡献者。Apache 2.0 许可文本见 [THIRD-PARTY](THIRD-PARTY/Apache-2.0.txt)。
+- Jackson 2.18.0 来自 FasterXML 及其贡献者。保留 JAR 中的许可、署名和 [第三方声明](THIRD-PARTY)。
+- 中文显示名称取自 [HearthstoneJSON](https://hearthstonejson.com/) 的卡牌 ID 与中文名字段，使用本地卡表 260747 中的部分条目。卡名、游戏名称和商标归各权利人所有。未附带完整卡表、卡图或玩家记录。
+- 构建工具 Gradle Wrapper 的版权和许可归 Gradle 及其贡献者所有。模拟器及参考资料的边界见 [引擎说明](bg-engine/README.md)。

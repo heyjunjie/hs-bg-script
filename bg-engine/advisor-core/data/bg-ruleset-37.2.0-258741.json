@@ -1,0 +1,56 @@
+{
+  "schema": "bg-ruleset/v1",
+  "id": "hsdata-258741-37.2.0",
+  "catalogHash": "858a7e29f7683893759b4a3d439c6d39bbf67c9b048b941ad89b52f4eb214efd",
+  "status": "candidate",
+  "mode": "battlegrounds",
+  "patch": "37.2",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/258741/zhCN/cards.json",
+      "build": 258741,
+      "sha256": "cf97273572715d37f0485ed98e621b1a358cb0489dfce56de8d19ded86a3f79e",
+      "bytes": 10378036,
+      "capturedAt": "2026-12-02T02:19:48.0468806Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HearthSim/hsdata/79371753e30aaeddf9d8bc33303813144bfc49ef/CardDefs.Bacon.xml",
+      "build": 258741,
+      "sha256": "839b37f3def60aef61380394df2ada5d9731d3d15335f3adc3180955a5b6fe07",
+      "bytes": 17276383,
+      "capturedAt": "2026-12-02T02:19:49.7891820Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HearthSim/hsdata/79371753e30aaeddf9d8bc33303813144bfc49ef/CardDefs.xml",
+      "build": 258741,
+      "sha256": "7e56a85af8e80036c445f37aa01733a64b71c5665c7cd0430e344e1d1c2efd04",
+      "bytes": 70605734,
+      "capturedAt": "2026-12-02T02:19:59.1844943Z"
+    }
+  ],
+  "availabilityStatus": "export-verified",
+  "availabilityLimit": "client definition export; server hotfix overlays apply only when separately recorded",
+  "poolExclusions": [],
+  "specialRules": [],
+  "channels": {
+    "shop-minion": {
+      "type": "MINION",
+      "flag": "minion",
+      "tier": "at-most"
+    },
+    "shop-spell": {
+      "type": "BATTLEGROUND_SPELL",
+      "flag": "spell",
+      "tier": "at-most"
+    }
+  },
+  "copies": {
+    "status": "unknown",
+    "reason": "No current primary evidence for per-card copy counts and all player holdings"
+  },
+  "sampling": {
+    "status": "unknown",
+    "reason": "Actual sampling and depletion must be evidenced; no historical distinct-card denominator"
+  },
+  "sha256": "73bbb3684c19ef034ca4f5cd824040e79ecc4f82476dc59adea75e2feda379bf"
+}

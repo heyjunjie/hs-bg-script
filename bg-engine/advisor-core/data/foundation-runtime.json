@@ -1,0 +1,41 @@
+{
+  "schema": "foundation-runtime/v1",
+  "rulesetId": "hsdata-255130-manual-37.0.2-256589",
+  "patch": "37.0.2",
+  "catalogHash": "1cf9bd581f45c4825d140fd6b2674af20f7600dc39984455fef7c572c1a7aab5",
+  "engine": {
+    "version": "1.1.773",
+    "refVersion": "3.0.218"
+  },
+  "scope": "fixed255130 raw base with explicit37.0.2.256589 local definition delta; selected779 callbacks over773/218 core",
+  "artifacts": {
+    "cards": {
+      "path": "sources/cards-255130-zhCN.json",
+      "sha256": "7c9d0321b22bef8d9c4e67397c7b8110aac149164a95dd554118f9b6dc638299"
+    },
+    "catalog": {
+      "path": "card-catalog.json",
+      "sha256": "f41533bf25327d9e95c62ff4dfcf3061b38fdc2a24c5cbd591cb6c7a4611c49b"
+    },
+    "ruleset": {
+      "path": "bg-ruleset.json",
+      "sha256": "6bb0f307348dbf04ae69bd339be4f6e0551cfc20d2b21e612e4d6948573552fb"
+    },
+    "effects": {
+      "path": "effect-ir.json",
+      "sha256": "2d6d97283c3943481efdb75f9c5839b481a37cb344bb5cde95b4e0d69fe6e3e5"
+    },
+    "capabilities": {
+      "path": "card-capabilities.json",
+      "sha256": "8667486bb7cc533d6425eb023e7bd26aa112f64169df6d8f81156460f1f13964"
+    }
+  },
+  "upstreamMaintenance": {
+    "manifest": "../upstream-rules/37.0.2/manifest.json",
+    "sourceEngine": "1.1.779",
+    "sourceReference": "3.0.221",
+    "baseEngine": "1.1.773",
+    "baseReference": "3.0.218",
+    "runtimeNetwork": false
+  }
+}

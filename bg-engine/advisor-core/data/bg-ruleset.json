@@ -1,0 +1,110 @@
+{
+  "schema": "bg-ruleset/v1",
+  "id": "hsdata-255130-manual-37.0.2-256589",
+  "catalogHash": "1cf9bd581f45c4825d140fd6b2674af20f7600dc39984455fef7c572c1a7aab5",
+  "status": "candidate",
+  "mode": "battlegrounds",
+  "patch": "37.0.2",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/255130/zhCN/cards.json",
+      "build": 255130,
+      "sha256": "7c9d0321b22bef8d9c4e67397c7b8110aac149164a95dd554118f9b6dc638299",
+      "bytes": 10221741,
+      "capturedAt": "2026-10-20T10:40:21.028Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e456d49d2147358dec6764cffb963c8e8d748d12/CardDefs.Bacon.xml",
+      "build": 255130,
+      "sha256": "c60d62b350f2d0361cd88b12e4941bfe6a9f24125c1af003858adb7728b3f413",
+      "bytes": 15826018,
+      "capturedAt": "2026-10-20T10:40:22.905Z"
+    },
+    {
+      "url": "https://us.forums.blizzard.com/en/hearthstone/t/3701-hotfix-patch/166622.json",
+      "sha256": "03d0d22d7eaab9f6b2d8d3937ceac52f39f50c4c7e6eb0aa325ed809d2a3e2fc",
+      "bytes": 25533,
+      "capturedAt": "2026-10-20T10:54:24.988Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e456d49d2147358dec6764cffb963c8e8d748d12/CardDefs.xml",
+      "commit": "e456d49d2147358dec6764cffb963c8e8d748d12",
+      "sha256": "c7863b8fc7dd109d3e67230bf2efda319b175f8bd9ddfa955b5f4cb5cb267f0f",
+      "bytes": 70509381,
+      "capturedAt": "2026-10-20T21:30:44.842314+00:00",
+      "build": 255130
+    },
+    {
+      "url": "https://hs.blizzard.cn/news/24307311/index.html#item3",
+      "build": 256589,
+      "localSource": "sources/balance-37.0.2-256589.json",
+      "sha256": "aa85b155780c0c01cddb7ec43c2f5d66ff5497a61c43ed0bba30c8becd1fd2ae"
+    }
+  ],
+  "availabilityStatus": "export-verified",
+  "availabilityLimit": "client definition export; server hotfix overlays apply only when separately recorded",
+  "poolExclusions": [
+    {
+      "cardId": "BG34_140",
+      "reason": "37.0.2-official-removed",
+      "source": "https://hs.blizzard.cn/news/24307311/index.html#item3"
+    }
+  ],
+  "specialRules": [],
+  "channels": {
+    "shop-minion": {
+      "type": "MINION",
+      "flag": "minion",
+      "tier": "at-most"
+    },
+    "shop-spell": {
+      "type": "BATTLEGROUND_SPELL",
+      "flag": "spell",
+      "tier": "at-most"
+    }
+  },
+  "copies": {
+    "status": "unknown",
+    "reason": "No current primary evidence for per-card copy counts and all player holdings"
+  },
+  "sampling": {
+    "status": "unknown",
+    "reason": "Actual sampling and depletion must be evidenced; no historical distinct-card denominator"
+  },
+  "sha256": "304113fc3fd7f9a88e4d4421302a038d614174ced68ce9c8c99cda1704883ec3",
+  "baseClientBuild": 255130,
+  "maintenancePatch": {
+    "build": 256589,
+    "date": "2026-11-04",
+    "sourceId": "manual-37.0.2-256589",
+    "officialUrl": "https://hs.blizzard.cn/news/24307311/index.html#item3",
+    "autoUpdate": false
+  },
+  "trinketPoolExclusions": [
+    {
+      "cardId": "BG32_MagicItem_170",
+      "edition": "lesser"
+    },
+    {
+      "cardId": "BG30_MagicItem_410t2",
+      "edition": "greater"
+    },
+    {
+      "cardId": "BG30_MagicItem_545",
+      "edition": "greater"
+    },
+    {
+      "cardId": "BG36_MagicItem_606",
+      "edition": "greater"
+    }
+  ],
+  "trinketLobbyExclusions": [
+    {
+      "cardId": "BG36_MagicItem_307",
+      "tribes": [
+        "QUILBOAR"
+      ],
+      "source": "https://hs.blizzard.cn/news/24307311/index.html#item3"
+    }
+  ]
+}

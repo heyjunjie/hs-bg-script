@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "costPolicy": "Read the current power entity COST; a printed cost is catalog evidence, not spend permission.",
+  "entries": [
+    {
+      "powerId": "BG20_HERO_201p",
+      "scope": "solo",
+      "printedCost": null,
+      "targets": [
+        "minion",
+        "minion"
+      ],
+      "steps": [
+        "select-first",
+        "select-second",
+        "confirm-temporary-cross-attack-gain"
+      ],
+      "effect": "each-selected-minion-gains-the-other-selected-minion-attack-until-next-turn",
+      "receipt": "both-current-attack-gains-and-temporary-attachments",
+      "blocker": "two-target-input-attack-capture-order-and-expiry-not-verified",
+      "source": "https://hearthstone.blizzard.com/en-gb/battlegrounds/71464-spirit-swap/"
+    },
+    {
+      "powerId": "BG20_HERO_301p",
+      "scope": "solo",
+      "printedCost": 0,
+      "targets": ["friendly-board-sale-donor"],
+      "steps": [
+        "bind-current-sale-donor",
+        "observe-sale-and-its-triggers",
+        "observe-distinct-recipient-and-transfer-attachment"
+      ],
+      "effect": "sell-one-with-sale-triggers-and-transfer-stats",
+      "receipt": "source-bound-sale-and-recipient-attachment-with-both-stat-slots",
+      "source": "https://hearthstone.blizzard.com/en-us/news/24223019/33-2-patch-notes",
+      "blocker": "sale-commitment-refund-and-recipient-selection-protocol-unverified"
+    },
+    {
+      "powerId": "BG21_HERO_020p",
+      "scope": "solo",
+      "printedCost": null,
+      "targets": [
+        "minion"
+      ],
+      "steps": [
+        "select-input",
+        "remove-input",
+        "advance-counter",
+        "discover-after-third"
+      ],
+      "effect": "pool-three-types-for-discover",
+      "receipt": "target-removed-and-counter-changed-or-choice-opened",
+      "blocker": "live-pot-input-counter-discovery-and-reward-chain-unverified",
+      "modelStatus": "source-implemented-native-removal-and-capacity-bound-discovery",
+      "remainingScopes": [
+        "current shop/owned-target counter and native aura departure implemented offline",
+        "actually offered full-hand third use supported without prepaid arrival; capacity rebinds after deployment; authoritative selected reward uses existing minion receipt",
+        "unsupported native callback parameters remain an observation boundary",
+        "actual full-hand discovery merge and exact burn attribution remain unconfirmed",
+        "actual real input and natural discovery receipt pending"
+      ]
+    },
+    {
+      "powerId": "BG22_HERO_001p",
+      "scope": "solo",
+      "printedCost": 0,
+      "targets": [
+        "offered-element-invocation"
+      ],
+      "steps": [
+        "activate-observed-power",
+        "choose-actual-invocation",
+        "observe-selected-power",
+        "observe-combat-start"
+      ],
+      "effect": "choose-invocation; Fire doubles current leftmost Attack; Water gives current rightmost Divine Shield and Taunt; Earth grants four random deathrattles; Lightning deals one damage to five random enemies.",
+      "receipt": "current-source-cost-and-actual-source-bound-choice-modeled; selected power/combat natural live proof pending",
+      "blocker": "native activation/preflight/choice-opening receipt and SDK choice ranking implemented in source; physical input and natural combat live proof unverified",
+      "sourceImplementation": "src/brain/invocation-choice.js"
+    },
+    {
+      "powerId": "BG23_HERO_303p2",
+      "scope": "solo",
+      "printedCost": null,
+      "targets": [
+        "choice"
+      ],
+      "steps": [
+        "inspect-two-options",
+        "guess-opponent-last-board",
+        "observe-coin-reward"
+      ],
+      "effect": "coin-if-correct",
+      "receipt": "choice-sent-and-coin-arrived",
+      "blocker": "opponent-evidence-and-choice-layout-unverified"
+    },
+    {
+      "powerId": "BG25_HERO_100p",
+      "scope": "solo",
+      "printedCost": 3,
+      "targets": [
+        "choice"
+      ],
+      "steps": [
+        "choose-customization",
+        "confirm-undead",
+        "decrement-uses"
+      ],
+      "effect": "create-custom-undead",
+      "receipt": "choice-sent-and-card-created-and-uses-decremented",
+      "blocker": "multi-step-customization-options-unverified"
+    },
+    {
+      "powerId": "BG25_HERO_103p",
+      "scope": "solo",
+      "printedCost": null,
+      "targets": [
+        "friendly-board"
+      ],
+      "steps": [
+        "select-minion",
+        "observe-combat-start-destruction",
+        "observe-copy-with-free-slot"
+      ],
+      "effect": "destroy-and-resummon-copy-at-combat-start",
+      "receipt": "selection-confirmed-and-combat-copy-observed",
+      "blocker": "delayed-combat-state-and-board-slot-model-unverified"
+    },
+    {
+      "powerId": "BG31_HERO_003p",
+      "scope": "solo",
+      "printedCost": 3,
+      "targets": [],
+      "steps": [
+        "identify-last-cast-tavern-spell",
+        "pay-live-cost",
+        "gain-copy"
+      ],
+      "effect": "copy-last-cast-tavern-spell",
+      "receipt": "matching-copy-added-to-hand",
+      "blocker": "last-cast-spell-identity-and-discount-state-unverified"
+    },
+    {
+      "powerId": "BG36_HERO_000p",
+      "scope": "solo",
+      "printedCost": 1,
+      "targets": [
+        "hand"
+      ],
+      "steps": [
+        "select-discard",
+        "remove-card",
+        "gain-random-aberration"
+      ],
+      "effect": "discard-for-random-aberration",
+      "receipt": "selected-card-left-hand-and-new-aberration-entered",
+      "blocker": "live-hero-input-and-attributed-effect-chain-unverified",
+      "modelStatus": "source-implemented-observation-boundary",
+      "remainingScopes": [
+        "real hero-power input/attributed discard and arrival still pending live verification",
+        "unknown random identity and exact current generated pool are not predicted"
+      ]
+    },
+    {
+      "powerId": "TB_BaconShop_HP_011",
+      "scope": "solo",
+      "printedCost": 1,
+      "targets": [
+        "tavern"
+      ],
+      "steps": [
+        "select-tavern-minion",
+        "choose-higher-tier-replacement",
+        "observe-new-shop"
+      ],
+      "effect": "replace-with-higher-tier-minion",
+      "receipt": "old-shop-entity-removed-and-new-option-observed",
+      "blocker": "second-choice-and-shop-replacement-unverified"
+    },
+    {
+      "powerId": "TB_BaconShop_HP_022",
+      "scope": "solo",
+      "printedCost": null,
+      "targets": [
+        "friendly-board"
+      ],
+      "steps": [
+        "check-round-unlock",
+        "select-battlecry-minion",
+        "resolve-battlecry-followups"
+      ],
+      "effect": "retrigger-battlecry",
+      "receipt": "chosen-battlecry-effect-and-followup-choices-observed",
+      "blocker": "arbitrary-battlecry-side-effects-not-modeled"
+    },
+    {
+      "powerId": "TB_BaconShop_HP_052",
+      "scope": "solo",
+      "printedCost": null,
+      "targets": [
+        "card"
+      ],
+      "steps": [
+        "select-card",
+        "observe-typed-replacement",
+        "replan-with-fresh-options"
+      ],
+      "effect": "random-same-tier-replacement",
+      "receipt": "selected-source-replaced-with-same-row-controller-type-tier-position-and-fresh-options",
+      "modelStatus": "modeled-observation-boundary",
+      "remainingScopes": [
+        "hand-targets",
+        "multiple-nexus-lord-stacking",
+        "buddy-tier-cap"
+      ],
+      "blocker": "remaining-target-zones-and-modifier-boundaries-unverified; live-SendOption-effect-chain-pending"
+    },
+    {
+      "powerId": "TB_BaconShop_HP_084",
+      "scope": "solo",
+      "printedCost": null,
+      "targets": [
+        "friendly-board"
+      ],
+      "steps": [
+        "select-nongolden-minion",
+        "swap-with-random-tavern-minion"
+      ],
+      "effect": "board-tavern-swap",
+      "receipt": "selected-minion-moved-to-shop-and-random-shop-minion-entered-board",
+      "blocker": "destructive-random-swap-and-target-binding-unverified"
+    },
+    {
+      "powerId": "TB_BaconShop_HP_081",
+      "scope": "solo",
+      "printedCost": 1,
+      "targets": [
+        "choice"
+      ],
+      "steps": [
+        "predict-next-combat-winner",
+        "observe-result",
+        "gain-three-coins-if-correct"
+      ],
+      "effect": "delayed-coin-reward",
+      "receipt": "choice-sent-and-after-combat-reward-observed",
+      "blocker": "choice-identity-and-opponent-prediction-evidence-unverified"
+    },
+    {
+      "powerId": "BGDUO_HERO_101p",
+      "scope": "duo-deferred",
+      "printedCost": null,
+      "targets": [
+        "friendly-board"
+      ],
+      "steps": [
+        "select-minion",
+        "observe-partner-highest-tier",
+        "observe-combat-transform"
+      ],
+      "effect": "transform-from-partner-board",
+      "receipt": "combat-transformation-observed",
+      "blocker": "partner-board-and-delayed-effect-not-modeled"
+    },
+    {
+      "powerId": "BGDUO_HERO_104p",
+      "scope": "duo-deferred",
+      "printedCost": 2,
+      "targets": [
+        "nongolden-minion"
+      ],
+      "steps": [
+        "select-minion",
+        "pass-to-partner"
+      ],
+      "effect": "pass-minion",
+      "receipt": "card-left-owned-zone-and-entered-partner-zone",
+      "blocker": "partner-zone-and-pass-receipt-not-modeled"
+    }
+  ]
+}
