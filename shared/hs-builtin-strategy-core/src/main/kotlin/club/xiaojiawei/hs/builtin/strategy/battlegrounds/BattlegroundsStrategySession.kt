@@ -2,7 +2,6 @@ package club.xiaojiawei.hs.builtin.strategy.battlegrounds
 
 import club.xiaojiawei.hs.builtin.strategy.ChoiceStrategySession
 import club.xiaojiawei.hs.api.*
-import club.xiaojiawei.hs.builtin.util.BuiltinPreferences
 import club.xiaojiawei.hs.sdk.*
 
 /**
@@ -88,7 +87,7 @@ open class BattlegroundsStrategySession @JvmOverloads constructor(
                 planned is GameAction.Refresh || planned is GameAction.Buy &&
                 context.entity(planned.entityId)?.let { c -> !c.isBaconTripleCandidate && retentionValue(c, view) <= 0 } == true) }
         val preferred = pivot ?: planned ?: return decision(context, null)
-        val selected = if (BuiltinPreferences.battlegroundsSimulationEnabled(context.configSnapshot)) {
+        val selected = if (BattlegroundsPreferences.simulationEnabled(context.configSnapshot)) {
             RecruitLookahead.choose(context, actions, preferred) { retentionValue(it, view) }
         } else preferred
         context.cancellation.throwIfCancelled()

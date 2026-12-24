@@ -14,7 +14,9 @@ import java.time.Instant
 class FirestoneV5BattlegroundsSession internal constructor(
     private val log: PluginLog,
     private val fallback: BasicBattlegroundsStrategySession,
-    private val client: BgEngineProcessClient,
+    private val client: BgEngineProcessClient?,
+    private val extendedHistory: Boolean = true,
+    private val refineRecruit: ((DecisionContext, List<GameAction>, Decision) -> Decision)? = null,
 ) : ChoiceStrategySession() {
     constructor(
         log: PluginLog,
@@ -49,8 +51,13 @@ class FirestoneV5BattlegroundsSession internal constructor(
 
     override fun onSessionStart(context: SessionStart) {
         lastSession = context
-        log.info("bg-engine 酒馆策略会话开始，strategy=firestone-v5-battlegrounds")
-        client.warmupAsync(log)
+        val strategy = when {
+            client != null -> "core-v5"
+            refineRecruit != null -> "public-recruit"
+            else -> "tavern"
+        }
+        log.info("酒馆策略会话开始，strategy=$strategy")
+        client?.warmupAsync(log)
         fallback.onSessionStart(context)
     }
 
@@ -90,6 +97,7 @@ class FirestoneV5BattlegroundsSession internal constructor(
     }
 
     override fun onHeroSelection(context: DecisionContext): Decision {
+        if (client == null) return fallback.decide(context)
         val actions = context.heroSelections
         if (actions.isEmpty()) return useBasic(context, "没有可选英雄")
         val candidates = actions.mapIndexedNotNull { idx, action ->
@@ -119,6 +127,7 @@ class FirestoneV5BattlegroundsSession internal constructor(
         selectWithEngineOrFallback(context, choice)
 
     private fun selectWithEngineOrFallback(context: DecisionContext, choice: ChoiceContext): Decision {
+        if (client == null) return fallback.decide(context)
         val candidates = choice.candidates
         if (candidates.isEmpty()) return useBasic(context, "没有候选实体")
         val view = context.battlegrounds
@@ -209,6 +218,10 @@ class FirestoneV5BattlegroundsSession internal constructor(
                 recruitComplete = rejected.isEmpty(),
             )
         }
+        if (client == null) {
+            val base = decideBasic(context, available)
+            return refineRecruit?.invoke(context, available, base) ?: base
+        }
         val budgetMs = computeBudgetMs(context, 1_500L)
         val choiceIds = available.mapNotNullTo(mutableSetOf()) { (it as? GameAction.PlayCard)?.choiceEntityId }
         val payload = basePayload("decide_turn", context, budgetMs, choiceIds)
@@ -237,10 +250,14 @@ class FirestoneV5BattlegroundsSession internal constructor(
             }
             if (selected != null && selected !in rejected) return context.action(selected)
         }
-        // 降级沿用本次可用动作，避免基础策略优先挑中刚刚失败的法术而阻塞其他牌。
+        return decideBasic(context, available, if (result == null) "招募请求失败" else "招募动作无效或已被拒绝")
+    }
+
+    private fun decideBasic(context: DecisionContext, available: List<GameAction>, reason: String? = null): Decision {
+        // 只考虑本次可用动作，避免基础策略优先挑中刚刚失败的法术而阻塞其他牌。
         fallback.turnCandidates = available.toSet()
         return try {
-            useBasic(context, if (result == null) "招募请求失败" else "招募动作无效或已被拒绝")
+            if (reason == null) fallback.decide(context) else useBasic(context, reason)
         } finally {
             fallback.turnCandidates = null
         }
@@ -260,7 +277,7 @@ class FirestoneV5BattlegroundsSession internal constructor(
         val options = (payload["legalActions"] ?: payload["candidates"]) as? List<*>
         val key = "decisionId=${context.decisionId}，method=$method，turn=${context.snapshot.turn}"
         log.debug("bg-engine 发送局面，$key，候选数=${options?.size}，含上次战斗=${payload.containsKey("lastCombat")}")
-        val result = client.request(payload, timeoutMs, log) ?: return null
+        val result = client?.request(payload, timeoutMs, log) ?: return null
         val audit = (result["audit"] as? Map<*, *>).orEmpty()
         val combat = audit["combat"] as? Map<*, *>
         val simulation = when {
@@ -332,6 +349,7 @@ class FirestoneV5BattlegroundsSession internal constructor(
 
             else -> Unit
         }
+        if (client == null) return
         val start = lastSession ?: return
         val payload = linkedMapOf<String, Any?>(
             "method" to "feedback",
@@ -360,7 +378,7 @@ class FirestoneV5BattlegroundsSession internal constructor(
                     "playerId" to start.playerId,
                 ),
             )
-            client.request(payload, 500L, null)
+            client?.request(payload, 500L, null)
         }
         fallback.close()
     }
@@ -371,12 +389,12 @@ class FirestoneV5BattlegroundsSession internal constructor(
         budgetMs: Long,
         choiceIds: Set<Int> = emptySet(),
     ): MutableMap<String, Any?> {
-        val history = context.observation.history
+        val history = if (extendedHistory) context.observation.history else null
         val payload = snapshotPayload(
-            context.battlegrounds, history.clientBuild, context.remainingTurnTime().takeIf { it.isFinite() }, budgetMs, choiceIds
+            context.battlegrounds, history?.clientBuild, context.remainingTurnTime().takeIf { it.isFinite() }, budgetMs, choiceIds
         )
         payload["method"] = method
-        val combat = history.lastCombat?.battlegrounds(context.playerId)
+        val combat = history?.lastCombat?.battlegrounds(context.playerId)
         if (combat != null && combat.phase == BattlegroundsView.PhaseEnum.COMBAT &&
             combat.opponentPlayerId != null && combat.opponentPlayerId != context.playerId
         ) {

@@ -26,6 +26,7 @@ internal class BgEngineProcessClient private constructor(
     private val nodeBinary: String,
 ) {
     private val lifecycleLock = Any()
+    private var closed = false
     private val writeLock = Any()
     private val nextId = AtomicLong(1L)
     private val pending = ConcurrentHashMap<Long, CompletableFuture<Map<String, Any?>>>()
@@ -80,6 +81,7 @@ internal class BgEngineProcessClient private constructor(
         message.putAll(payload)
         val line = BgEngineJson.encode(message)
         val activeWriter = synchronized(lifecycleLock) {
+            if (closed) return null
             val active = ensureStarted(script, log) ?: return null
             pending[id] = future
             active
@@ -197,6 +199,11 @@ internal class BgEngineProcessClient private constructor(
         }
     }
 
+    fun close() = synchronized(lifecycleLock) {
+        closed = true
+        closeCurrent()
+    }
+
     private fun closeCurrent() {
         val oldWriter = writer
         val oldProc = process
@@ -227,6 +234,28 @@ internal class BgEngineProcessClient private constructor(
 
     internal companion object {
         private const val SCRIPT_RELATIVE = "bg-engine/brain-bridge-daemon.cjs"
+
+        /** 只使用宿主指定目录下的本地引擎，目录不全时不启动子进程。 */
+        fun bundledAt(root: Path): BgEngineProcessClient? {
+            val node = root.resolve("tools/node.exe")
+            val script = root.resolve(SCRIPT_RELATIVE)
+            val engine = script.parent
+            val required = listOf(
+                node, script, engine.resolve("snapshot-projector.cjs"),
+                engine.resolve("advisor-core/core-v5/engine-v5.js"),
+                engine.resolve("advisor-core/data/card-catalog.json"),
+                engine.resolve("node_modules/@firestone-hs/simulate-bgs-battle/package.json"),
+            )
+            if (required.any { !Files.isRegularFile(it) }) return null
+            return BgEngineProcessClient(script, node.toString())
+        }
+
+        fun plannerAt(directory: Path): BgEngineProcessClient? {
+            val node = directory.resolve("node.exe")
+            val script = directory.resolve("plan.cjs")
+            if (!Files.isRegularFile(node) || !Files.isRegularFile(script)) return null
+            return BgEngineProcessClient(script, node.toString())
+        }
 
         val shared: BgEngineProcessClient by lazy {
             BgEngineProcessClient(resolveScriptPath(), resolveNodeBinary()).also { client ->

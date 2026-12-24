@@ -8,6 +8,10 @@
 
 训练预览版额外包含本项目的训练大厅入口、可见属性招募搜索和共享内存流适配。预览版模拟使用独立训练数据，无需商业模拟器或完整卡表。
 
+## 宿主策略插件
+
+2026 年 12 月 25 日的插件发行包复用上游 SDK 与本项目战棋策略，新增策略入口、内存观测适配及招募搜索服务。对应 [GPL v3 项目源码](https://github.com/heyjunjie/hs-bg-script/tree/v0.3.0-host.1)。宿主提供 SDK 和运行依赖。包内的 `BG-Advisor/planner/node.exe` 来自 [Node.js v24.18.0 Windows x64](https://nodejs.org/dist/v24.18.0/)，原始许可和第三方声明见同目录 `LICENSE`，对应的 [Node.js 源码](https://github.com/nodejs/node/tree/v24.18.0) 由 Node.js 项目提供。包内不含完整的第三方卡表、Firestone 模拟器和游戏接入程序。
+
 ## 便携包
 
 - 训练预览包包含 [Node.js v24.18.0](https://nodejs.org/dist/v24.18.0/) Windows x64 的 node.exe。原始许可及第三方声明位于 tools/LICENSE，对应 [Node.js 源码](https://github.com/nodejs/node/tree/v24.18.0) 由 Node.js 项目提供。

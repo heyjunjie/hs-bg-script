@@ -73,4 +73,6 @@ include(
     ":windows:hs-builtin-strategy",
     ":windows:hs-plugin-config-javafx",
     ":reader",
+    ":hs-bg-session",
+    ":hs-bg-host",
 )

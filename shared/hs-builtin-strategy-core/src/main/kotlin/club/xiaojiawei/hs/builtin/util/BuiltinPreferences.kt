@@ -1,5 +1,6 @@
 package club.xiaojiawei.hs.builtin.util
 
+import club.xiaojiawei.hs.builtin.strategy.battlegrounds.BattlegroundsPreferences
 import kotlin.collections.iterator
 
 /**
@@ -19,7 +20,7 @@ class BuiltinPreferences private constructor(priorities: Map<String, Double>, ke
     }
 
     companion object {
-        const val BATTLEGROUNDS_SIMULATION_KEY = "battlegrounds.simulation"
+        const val BATTLEGROUNDS_SIMULATION_KEY = BattlegroundsPreferences.SIMULATION_KEY
 
         private const val PREFIX = "card."
         private const val PLAY = ".playPriority"
@@ -27,7 +28,7 @@ class BuiltinPreferences private constructor(priorities: Map<String, Double>, ke
         private val EXACT_ID = Regex("[A-Za-z0-9_]+")
 
         fun battlegroundsSimulationEnabled(config: Map<String, String>): Boolean =
-            config[BATTLEGROUNDS_SIMULATION_KEY]?.toBooleanStrictOrNull() ?: true
+            BattlegroundsPreferences.simulationEnabled(config)
 
         /**
          * 校验搜索和单卡偏好配置。
